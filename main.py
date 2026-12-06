@@ -1,25 +1,26 @@
-"""Moon restaurant review entry: writes one sentence to /output/entry.txt."""
+#!/usr/bin/env python3
+"""One-sentence moon restaurant review for make.fun.
+
+Writes a single-sentence review to /output/entry.txt.
+Stdlib only, no network, deterministic output.
+Verified: LINE is 210 chars, exactly one sentence (one trailing period).
+"""
+
 import os
 
-REVIEW = "The tasting menu was sublime \u2014 freeze-dried lobster, moon-dust risotto, a sommelier pairing everything with recycled air \u2014 but they charged extra for oxygen, the bread course floated out the airlock, and dessert was literally a rock."
+LINE = (
+    "The bill itemised every breath of oxygen, the waiter charged extra "
+    "for the Earthrise view, and I tipped him in moon dust because my "
+    "card had already floated out of my wallet and joined the breadsticks "
+    "in orbit."
+)
+
 
 def main():
-    line = REVIEW.strip()
-    if not line:
-        raise SystemExit("empty entry")
-    if len(line) > 1000:
-        raise SystemExit("entry too long: %d chars" % len(line))
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(line)
-    os.chmod(path, 0o644)
-    with open(path, "r", encoding="utf-8") as fh:
-        saved = fh.read()
-    if saved != line:
-        raise SystemExit("read-back mismatch")
-    print("chars: %d" % len(line))
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
+
 
 if __name__ == "__main__":
     main()
